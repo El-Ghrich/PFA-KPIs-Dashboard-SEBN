@@ -1,17 +1,18 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
+import os
 import re
 
 load_dotenv()
 
 
 class Settings(BaseSettings):
-    # Environment mode: "local" (Dockerized Postgres) or "production" (Neon DB)
-    ENVIRONMENT: str = "local"
+    # Environment mode: "local" (Dockerized Postgres) or "production" (Neon / Vercel Postgres)
+    ENVIRONMENT: str = "production" if os.getenv("VERCEL") else "local"
 
-    PROJECT_NAME: str
-    VERSION: str
-    API_V1_STR: str
+    PROJECT_NAME: str = "HCM-S CIM3 KPI Dashboard"
+    VERSION: str = "1.0.0"
+    API_V1_STR: str = "/api/v1"
 
     # Local Dockerized Postgres Settings
     POSTGRES_SERVER: str = "localhost"
@@ -25,9 +26,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str | None = None
 
     JWT_SECRET_KEY: str
-    ALGORITHM: str
-    ACCESS_TOKEN_EXPIRE_MINUTES: int
-    REFRESH_TOKEN_EXPIRE_DAYS: int
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     @property
     def is_production(self) -> bool:
@@ -36,15 +37,15 @@ class Settings(BaseSettings):
     @property
     def SQLALCHEMY_DATABASE_URI(self) -> str:
         if self.is_production:
-            db_url = self.NEON_DATABASE_URL or self.DATABASE_URL
+            db_url = self.DATABASE_URL or self.NEON_DATABASE_URL
             if not db_url:
                 raise ValueError("ENVIRONMENT is set to 'production' but neither NEON_DATABASE_URL nor DATABASE_URL is provided.")
             url = db_url.strip().strip("'").strip('"')
-            # Convert driver prefix for asyncpg
-            if url.startswith("postgresql://"):
+            # Convert driver prefix for asyncpg (Vercel Postgres uses postgres://)
+            if url.startswith("postgres://"):
+                url = url.replace("postgres://", "postgresql+asyncpg://", 1)
+            elif url.startswith("postgresql://"):
                 url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
-            elif url.startswith("postgres://"):
-                url = url.replace("postgres://", "postgres+asyncpg://", 1)
 
             # Strip query params like sslmode/channel_binding because asyncpg takes ssl in connect_args
             url = re.sub(r'[&?]sslmode=[^&]*', '', url)

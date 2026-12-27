@@ -165,6 +165,9 @@ docker-compose logs -f
 docker-compose down
 ```
 
+### 🚀 Déploiement automatique sur Vercel
+Le dépôt est configuré comme **un seul projet Vercel** (Vercel Services) via le `vercel.json` à la racine : `Frontend/` (Vite) et `Backend/` (FastAPI) sont déployés ensemble sur le même domaine, avec `/api/*` routé vers le backend. Voir [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) pour la configuration initiale (Root Directory à la racine, variables d'environnement, migrations).
+
 <!-- ## 🔐 Sécurité
 ### Bonnes Pratiques Implémentées
 ✅ JWT Authentication avec tokens d'accès et de rafraîchissement
