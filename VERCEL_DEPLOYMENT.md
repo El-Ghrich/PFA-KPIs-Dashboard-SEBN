@@ -25,6 +25,8 @@ Because rewrites preserve the original path, `/api/v1/...` from the browser reac
 
    `VITE_API_BASE_URL` does **not** need to be set on Vercel: `Frontend/src/api/client.ts` defaults to the same-origin `/api/v1`.
 
+   The backend runs on Python **3.12** (`Backend/.python-version`, `Backend/pyproject.toml`), required by Vercel's Python runtime.
+
 4. Apply the database schema once to each database you use (Vercel Functions do not run migrations at startup):
 
    ```bash

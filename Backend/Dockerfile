@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for FastAPI Backend
 
 # Stage 1: Builder
-FROM python:3.10-slim AS builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
     pip install --no-cache-dir .
 
 # Stage 2: Runtime
-FROM python:3.10-slim AS runner
+FROM python:3.12-slim AS runner
 
 WORKDIR /app
 

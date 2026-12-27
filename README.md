@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Status](https://img.shields.io/badge/status-development-yellow)
-![Python](https://img.shields.io/badge/python-3.11+-blue)
+![Python](https://img.shields.io/badge/python-3.12+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green)
 ![React](https://img.shields.io/badge/React-18.x-61DAFB)
 ![License](https://img.shields.io/badge/license-MIT-purple)
@@ -70,7 +70,7 @@ L'objectif principal est d'effectuer une transition d'un outil interne basé sur
 ### Backend
 | Technologie | Version | Utilisation |
 |-------------|---------|-------------|
-| **Python** | 3.11+ | Langage principal |
+| **Python** | 3.12+ | Langage principal |
 | **FastAPI** | 0.100+ | Framework Web |
 | **SQLAlchemy** | 2.0+ | ORM |
 | **Pydantic** | 2.0+ | Validation des données |
